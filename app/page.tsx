@@ -1,6 +1,10 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
+
+// Φορτώνουμε τον χάρτη δυναμικά (ssr: false γιατί το Leaflet δεν δουλεύει σε server)
+const NaloxoneMap = dynamic(() => import("@/components/map/NaloxoneMap"), { ssr: false });
 
 export default function Page() {
   return (
@@ -15,10 +19,7 @@ export default function Page() {
               </span>
               <span className="font-semibold tracking-tight">Ναλοξόνη Ελλάδα</span>
             </a>
-            <nav
-              aria-label="Κύρια Πλοήγηση"
-              className="hidden md:flex items-center gap-6 text-sm"
-            >
+            <nav aria-label="Κύρια Πλοήγηση" className="hidden md:flex items-center gap-6 text-sm">
               <a className="hover:text-blue-700" href="#about">Τι είναι</a>
               <a className="hover:text-blue-700" href="#access">Πρόσβαση</a>
               <a className="hover:text-blue-700" href="#training">Εκπαίδευση</a>
@@ -40,27 +41,17 @@ export default function Page() {
               Η Ναλοξόνη σώζει ζωές
             </h1>
             <p className="mt-4 text-slate-700 max-w-prose">
-              Ενημέρωση, πρόσβαση και εκπαίδευση για την ανταγωνιστική των
-              οπιοειδών ουσία ναλοξόνη στην Ελλάδα. Μάθε πώς αναγνωρίζεις και
-              αντιμετωπίζεις μια υπερδοσολογία με ασφάλεια.
+              Ενημέρωση, πρόσβαση και εκπαίδευση για την ανταγωνιστική των οπιοειδών ουσία ναλοξόνη στην Ελλάδα.
+              Μάθε πώς αναγνωρίζεις και αντιμετωπίζεις μια υπερδοσολογία με ασφάλεια.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href="#training"
-                className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-white font-medium shadow hover:bg-blue-700"
-              >
+              <a href="#training" className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-4 py-2.5 text-white font-medium shadow hover:bg-blue-700">
                 Μάθε να το χρησιμοποιείς
               </a>
-              <a
-                href="#help"
-                className="inline-flex items-center justify-center rounded-xl px-4 py-2.5 border border-slate-300 font-medium hover:border-blue-400 hover:text-blue-700"
-              >
+              <a href="#help" className="inline-flex items-center justify-center rounded-xl px-4 py-2.5 border border-slate-300 font-medium hover:border-blue-400 hover:text-blue-700">
                 Άμεση βοήθεια
               </a>
-              <a
-                href="#resources"
-                className="inline-flex items-center justify-center rounded-xl px-4 py-2.5 border border-slate-300 font-medium hover:border-blue-400 hover:text-blue-700"
-              >
+              <a href="#resources" className="inline-flex items-center justify-center rounded-xl px-4 py-2.5 border border-slate-300 font-medium hover:border-blue-400 hover:text-blue-700">
                 Εκπαιδευτικό Υλικό
               </a>
             </div>
@@ -69,9 +60,7 @@ export default function Page() {
             <div className="aspect-video rounded-2xl bg-white shadow ring-1 ring-slate-200 flex items-center justify-center">
               <div className="text-center px-6">
                 <p className="font-semibold">Προεπισκόπηση Βίντεο</p>
-                <p className="text-sm text-slate-600">
-                  (Placeholder) Ενσωμάτωση οδηγού χορήγησης ναλοξόνης
-                </p>
+                <p className="text-sm text-slate-600">(Placeholder) Ενσωμάτωση οδηγού χορήγησης ναλοξόνης</p>
               </div>
             </div>
           </div>
@@ -94,9 +83,11 @@ export default function Page() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-bold">Πρόσβαση στην Ελλάδα</h2>
           <p className="mt-4 text-slate-700">
-            ΦΕΚ Β’ 3890/21.07.2025 – όροι χορήγησης, συνταγογράφησης, διάθεσης και
-            εκπαίδευσης.
+            ΦΕΚ Β’ 3890/21.07.2025 – όροι χορήγησης, συνταγογράφησης, διάθεσης και εκπαίδευσης.
           </p>
+          <div className="mt-6">
+            <NaloxoneMap />
+          </div>
         </div>
       </section>
 
@@ -105,9 +96,11 @@ export default function Page() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-bold">Εκπαίδευση</h2>
           <p className="mt-2 max-w-prose">
-            Μάθε βήμα‑βήμα αναγνώριση υπερδοσολογίας, χορήγηση ναλοξόνης και
-            φροντίδα μετά.
+            Μάθε βήμα-βήμα αναγνώριση υπερδοσολογίας, χορήγηση ναλοξόνης και φροντίδα μετά.
           </p>
+          <a href="/training" className="inline-flex mt-4 rounded-lg bg-slate-900 text-white px-4 py-2">
+            Μετάβαση στα Modules
+          </a>
         </div>
       </section>
 
@@ -138,25 +131,10 @@ export default function Page() {
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-bold">Επικοινωνία</h2>
           <form className="mt-6 grid gap-4">
-            <input
-              type="text"
-              placeholder="Ονοματεπώνυμο"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2"
-            />
-            <input
-              type="email"
-              placeholder="Email"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2"
-            />
-            <textarea
-              rows={4}
-              placeholder="Μήνυμα"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2"
-            ></textarea>
-            <button
-              type="submit"
-              className="inline-flex items-center rounded-xl bg-blue-600 px-4 py-2.5 text-white font-medium shadow hover:bg-blue-700"
-            >
+            <input type="text" placeholder="Ονοματεπώνυμο" className="w-full rounded-lg border border-slate-300 px-3 py-2" />
+            <input type="email" placeholder="Email" className="w-full rounded-lg border border-slate-300 px-3 py-2" />
+            <textarea rows={4} placeholder="Μήνυμα" className="w-full rounded-lg border border-slate-300 px-3 py-2"></textarea>
+            <button type="submit" className="inline-flex items-center rounded-xl bg-blue-600 px-4 py-2.5 text-white font-medium shadow hover:bg-blue-700">
               Αποστολή
             </button>
           </form>
